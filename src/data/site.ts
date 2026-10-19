@@ -10,7 +10,7 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Dheeraj jain',
+  name: 'Dheeraj Jain',
   title: 'Dheeraj Jain | Portfolio',
   description: 'Enterprise personal portfolio and engineering showcase.',
   url: 'https://example.com',

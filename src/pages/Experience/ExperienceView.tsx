@@ -94,7 +94,7 @@ export function ExperienceView() {
             ) : null}
 
             {/* Technologies Used */}
-            <div className="flex w-full flex-col gap-2">
+            <div className="gap-1.99 flex w-full flex-col">
               <span className="text-muted-foreground text-xs font-medium">Technologies</span>
               <ul className="flex list-none flex-wrap gap-2 p-0">
                 {item.skills.map((skill) => {
