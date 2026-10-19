@@ -162,9 +162,15 @@ export default function RootLayout() {
       <footer className="border-border bg-background border-t">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
           <div className="flex items-center gap-2">
-            <span className="text-foreground text-sm font-normal">{siteConfig.name}</span>
+            <span className="text-foreground text-sm font-normal">
+              © {new Date().getFullYear()}
+            </span>
             <span className="text-muted-foreground hidden sm:inline">·</span>
-            <span className="text-muted-foreground hidden text-xs sm:inline">Portfolio</span>
+            <span className="text-muted-foreground hidden text-xs sm:inline">
+              Software Development Engineer
+            </span>
+            <span className="text-muted-foreground hidden md:inline">·</span>
+            <span className="text-muted-foreground hidden text-xs md:inline">Bengaluru, India</span>
           </div>
 
           <nav aria-label="Social connections">
