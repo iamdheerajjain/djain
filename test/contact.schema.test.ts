@@ -13,15 +13,37 @@ describe('contactSchema', () => {
     expect(result.success).toBe(true)
   })
 
-  it('accepts empty or partial inputs without validation errors', () => {
-    const partialData = {
-      name: '',
-      email: 'any-string',
-      subject: '',
-      message: '',
+  it('rejects submissions when name, email, subject, or message is empty with correct messages', () => {
+    const emptyData = {
+      name: '   ',
+      email: '',
+      subject: '   ',
+      message: '   ',
     }
-    const result = contactSchema.safeParse(partialData)
-    expect(result.success).toBe(true)
+    const result = contactSchema.safeParse(emptyData)
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      const fieldErrors = result.error.flatten().fieldErrors
+      expect(fieldErrors.name).toContain('Name is required')
+      expect(fieldErrors.email).toContain('Email is required')
+      expect(fieldErrors.subject).toContain('Subject is required')
+      expect(fieldErrors.message).toContain('Message is required')
+    }
+  })
+
+  it('rejects submissions when email is formatted incorrectly', () => {
+    const invalidEmailData = {
+      name: 'Taylor Reed',
+      email: 'not-an-email',
+      subject: 'Hello',
+      message: 'Testing message',
+    }
+    const result = contactSchema.safeParse(invalidEmailData)
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      const fieldErrors = result.error.flatten().fieldErrors
+      expect(fieldErrors.email).toContain('Please enter a valid email address')
+    }
   })
 
   it('rejects submissions if honeypot botField is filled', () => {

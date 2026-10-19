@@ -8,69 +8,71 @@ export interface UseContactFormReturn {
   readonly form: UseFormReturn<ContactFormValues>
   readonly onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>
   readonly isSubmitting: boolean
-  readonly cooldown: number
 }
 
-const SUBMISSION_COOLDOWN_SECONDS = 10
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit' as const
+
+const SUBMISSION_HEADERS = {
+  'Content-Type': 'application/json',
+  Accept: 'application/json',
+} as const
+
+const DEFAULT_FORM_VALUES: ContactFormValues = {
+  name: '',
+  email: '',
+  subject: '',
+  message: '',
+  botField: '',
+}
+
+const contactFormResolver = zodResolver(contactSchema)
+
+const WEB3FORMS_ACCESS_KEY =
+  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim() ?? ''
 
 export function useContactForm(): UseContactFormReturn {
-  const [cooldown, setCooldown] = React.useState<number>(0)
-
-  React.useEffect(() => {
-    if (cooldown <= 0) return
-    const timer = setInterval(() => {
-      setCooldown((prev) => (prev > 0 ? prev - 1 : 0))
-    }, 1000)
-    return () => clearInterval(timer)
-  }, [cooldown])
-
-  const cooldownRef = React.useRef(cooldown)
-  React.useEffect(() => {
-    cooldownRef.current = cooldown
-  }, [cooldown])
-
   const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-      botField: '',
-    },
+    resolver: contactFormResolver,
+    defaultValues: DEFAULT_FORM_VALUES,
     mode: 'onSubmit',
   })
 
   const onSubmit = React.useCallback(
     (e?: React.BaseSyntheticEvent) => {
-      return form.handleSubmit((values: ContactFormValues) => {
-        if (cooldownRef.current > 0) {
-          toast.warning(`Please wait ${cooldownRef.current}s before submitting again.`)
-          return
-        }
-
+      return form.handleSubmit(async (values: ContactFormValues) => {
         // Honeypot anti-spam check: bots fill hidden inputs
         if (values.botField && values.botField.trim().length > 0) {
           form.reset()
-          setCooldown(SUBMISSION_COOLDOWN_SECONDS)
-          toast.success('Opening email draft...')
+          toast.success('Thank you! Your message has been sent.')
           return
         }
 
-        const cleanSubject = values.subject?.trim() || 'Portfolio Inquiry'
-        const subject = encodeURIComponent(cleanSubject)
-        const bodyParts: string[] = []
-        if (values.name?.trim()) bodyParts.push(`Name: ${values.name.trim()}`)
-        if (values.email?.trim()) bodyParts.push(`Email: ${values.email.trim()}`)
-        if (values.message?.trim()) bodyParts.push(`\n${values.message.trim()}`)
+        const cleanSubject = values.subject.trim()
 
-        const body = encodeURIComponent(bodyParts.join('\n'))
-        const composeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=djprakul2004@gmail.com&su=${subject}&body=${body}`
+        try {
+          const response = await fetch(WEB3FORMS_URL, {
+            method: 'POST',
+            headers: SUBMISSION_HEADERS,
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              name: values.name.trim(),
+              email: values.email.trim(),
+              subject: cleanSubject,
+              message: values.message.trim(),
+              botcheck: values.botField ?? '',
+            }),
+          })
 
-        window.open(composeUrl, '_blank', 'noopener,noreferrer')
-        toast.success('Opening email draft...')
-        form.reset()
-        setCooldown(SUBMISSION_COOLDOWN_SECONDS)
+          const result = (await response.json()) as { success?: boolean; message?: string }
+          if (result.success) {
+            toast.success('Thank you! Your message has been sent successfully.')
+            form.reset()
+            return
+          }
+          toast.error(result.message ?? 'Failed to send message. Please try again.')
+        } catch {
+          toast.error('Failed to send message. Please check your connection and try again.')
+        }
       })(e)
     },
     [form],
@@ -80,6 +82,5 @@ export function useContactForm(): UseContactFormReturn {
     form,
     onSubmit,
     isSubmitting: form.formState.isSubmitting,
-    cooldown,
   }
 }
