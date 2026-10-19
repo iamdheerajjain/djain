@@ -9,11 +9,12 @@ export const experience: readonly Experience[] = [
     location: 'Bengaluru, Karnataka, India',
     period: 'December 2025 - Present',
     description:
-      'Full-stack software engineering across enterprise client engagements. Spearheaded feature development on the HPEFS - PCT platform and completed foundational engineering familiarization on the T-Mobile account.',
-    recognition: 'Accolade Award for outstanding ownership and delivery excellence',
+      'Full-stack software engineering across enterprise client engagements. Spearheaded feature development on the HPEFS platform and completed foundational engineering familiarization on the T-Mobile account.',
+    recognition:
+      'Accolade Award for end-to-end ownership and high-velocity delivery under critical deadlines',
     highlights: [
-      'Engineered 5 enterprise modules from the ground up on HPEFS - PCT: Quick Quotes, Detail Quote, User Maintenance, Saved Quick Quotes, and Home module, managing iterative Figma design revisions.',
-      'Integrated 27+ backend REST APIs and 3 document print services end-to-end across quote generation, user maintenance, and repayment flows.',
+      'Engineered 5 enterprise modules from the ground up on HPEFS: Multi-Tier Quoting Engine, Role-Based User Management, Home Page, Dashboard and Saved Quotes page.',
+      'Integrated 27+ backend REST APIs and 3 document print services end-to-end across quote generation, user management, and quoting flows.',
       'Authored automated unit and integration tests using Jest and React Testing Library (RTL); resolved 20+ UAT/SIT defects across all severities with live client walkthroughs.',
       'Proactively flagged design discrepancies and reported 5–10 pre-UAT bugs directly to QA, preventing downstream defect escapes.',
       'Supported team fulfillment by screening and scheduling 4 engineers who successfully onboarded to the project; maintained technical MOMs and sprint documentation.',
@@ -21,11 +22,13 @@ export const experience: readonly Experience[] = [
     skills: [
       'React.js',
       'TypeScript',
+      'Jest',
+      'Agile Sprints',
       'React Testing Library',
       'REST APIs',
       'UAT & SIT',
-      'Agile Sprints',
-      'Jest',
+      'Figma',
+      'JIRA',
     ],
   },
 ] as const
