@@ -135,3 +135,10 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 300px;
 }
+
+.experience-details-btn:hover,
+.experience-details-btn[aria-expanded='true']:hover {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+}

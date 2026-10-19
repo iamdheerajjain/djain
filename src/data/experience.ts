@@ -4,18 +4,17 @@ export const experience: readonly Experience[] = [
   {
     id: 'exp-mphasis',
     role: 'Intern - SDE',
-    company: 'Mphasis',
-    client: 'HPEFS - PCT & T-Mobile',
+    company: 'Mphasis - HPEFS',
     location: 'Bengaluru, Karnataka, India',
     period: 'December 2025 - Present',
     description:
       'Full-stack software engineering across enterprise client engagements. Spearheaded feature development on the HPEFS platform and completed foundational engineering familiarization on the T-Mobile account.',
     recognition:
-      'Accolade Award for end-to-end ownership and high-velocity delivery under critical deadlines',
+      '"Thank you so much for your valuable contributions to the project and your dedication. Keep up your enthusiasm for learning. Wishing you good luck!"',
     highlights: [
       'Engineered 5 enterprise modules from the ground up on HPEFS: Multi-Tier Quoting Engine, Role-Based User Management, Home Page, Dashboard and Saved Quotes page.',
       'Integrated 27+ backend REST APIs and 3 document print services end-to-end across quote generation, user management, and quoting flows.',
-      'Authored automated unit and integration tests using Jest and React Testing Library (RTL); resolved 20+ UAT/SIT defects across all severities with live client walkthroughs.',
+      'Authored automated unit and integration tests using Jest and RTL (RTL); resolved 20+ UAT/SIT defects across all severities with live client walkthroughs.',
       'Proactively flagged design discrepancies and reported 5–10 pre-UAT bugs directly to QA, preventing downstream defect escapes.',
       'Supported team fulfillment by screening and scheduling 4 engineers who successfully onboarded to the project; maintained technical MOMs for SME/client discussions and kept sprint user story documentation up to date.',
     ],
@@ -24,7 +23,7 @@ export const experience: readonly Experience[] = [
       'TypeScript',
       'Jest',
       'Agile Sprints',
-      'React Testing Library',
+      'RTL',
       'REST APIs',
       'UAT & SIT',
       'SPIRA',

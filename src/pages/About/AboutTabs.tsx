@@ -1,8 +1,8 @@
-import { memo } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { skills } from '@/data/skills'
 import { groupBy } from '@/lib/array'
+import { memo } from 'react'
 import { getSkillIcon } from './SkillIcons'
 
 const groupedSkills = groupBy(skills, (s) => s.category)
@@ -40,8 +40,8 @@ export const AboutTabs = memo(function AboutTabs() {
               Currently on the HPE client engagement, I develop production React.js applications and
               reusable component libraries styled strictly against enterprise design token
               standards. I focus heavily on frontend reliability—authoring comprehensive unit tests
-              with Jest and React Testing Library, extracting custom hooks, implementing
-              multi-language localization, and collaborating in Agile sprint cycles.
+              with Jest and RTL, extracting custom hooks, implementing multi-language localization,
+              and collaborating in Agile sprint cycles.
             </p>
             <p className="text-foreground">
               Across systems and cloud environments, I architect automated CI/CD pipelines with

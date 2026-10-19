@@ -142,7 +142,7 @@ Layer rules are statically verified on every lint check and pre-commit hook usin
 
 ### Quality, Testing & DevOps
 
-- **Test Runner**: [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/) + [jsdom](https://github.com/jsdom/jsdom)
+- **Test Runner**: [Vitest](https://vitest.dev/) + [RTL](https://testing-library.com/) + [jsdom](https://github.com/jsdom/jsdom)
 - **Linter & Code Quality**: [ESLint 9](https://eslint.org/) (Flat Config) + [typescript-eslint](https://typescript-eslint.io/) + [eslint-plugin-boundaries](https://github.com/javierbrea/eslint-plugin-boundaries) + [eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y)
 - **Code Formatter**: [Prettier](https://prettier.io/) + `prettier-plugin-tailwindcss`
 - **Git Hooks**: [Husky](https://typicode.github.io/husky/) + [lint-staged](https://github.com/lint-staged/lint-staged) + [Commitlint](https://commitlint.js.org/)

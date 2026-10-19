@@ -1,3 +1,14 @@
+import {
+  CheckSquare,
+  ClipboardCheck,
+  Component,
+  Database,
+  FileText,
+  Layers,
+  Server,
+  Workflow,
+  Zap,
+} from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 import {
   SiAndroidstudio,
@@ -9,6 +20,7 @@ import {
   SiHtml5,
   SiJavascript,
   SiJenkins,
+  SiJest,
   SiJira,
   SiKubernetes,
   SiLinux,
@@ -17,20 +29,11 @@ import {
   SiReact,
   SiSwagger,
   SiTailwindcss,
+  SiTestinglibrary,
   SiTypescript,
   SiVim,
 } from 'react-icons/si'
 import { TbBrandVscode } from 'react-icons/tb'
-import {
-  CheckSquare,
-  Component,
-  Database,
-  FileText,
-  Layers,
-  Server,
-  Workflow,
-  Zap,
-} from 'lucide-react'
 
 type IconComponent = ComponentType<{
   className?: string
@@ -40,6 +43,7 @@ type IconComponent = ComponentType<{
 const SKILL_ICON_MAP: Readonly<Record<string, IconComponent>> = {
   // Core Skills
   Agile: Workflow,
+  'Agile Sprints': Workflow,
   SDLC: Layers,
   'Power Automate': Zap,
   'Shell Scripting (Bash)': SiGnubash,
@@ -51,10 +55,14 @@ const SKILL_ICON_MAP: Readonly<Record<string, IconComponent>> = {
   TypeScript: SiTypescript,
   'React.js': SiReact,
   'Grommet UI': Component,
+  Jest: SiJest,
+  RTL: SiTestinglibrary,
+  'React Testing Library': SiTestinglibrary,
 
   // Backend & Database
   FastAPI: SiFastapi,
   'RESTful API': Server,
+  'REST APIs': Server,
   Postman: SiPostman,
   Swagger: SiSwagger,
   SQL: Database,
@@ -68,9 +76,10 @@ const SKILL_ICON_MAP: Readonly<Record<string, IconComponent>> = {
   Grafana: SiGrafana,
   Loki: FileText,
 
-  // Tools
+  // Tools & QA
   JIRA: SiJira,
   SPIRA: CheckSquare,
+  'UAT & SIT': ClipboardCheck,
   Git: SiGit,
   Vim: SiVim,
   VSC: TbBrandVscode,
