@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { cn } from 'cn'
+import { cn } from '@/lib/utils'
 import { Send } from 'lucide-react'
 import { memo } from 'react'
 import { useContactForm } from './useContactForm'
@@ -19,8 +19,13 @@ export const ContactForm = memo(function ContactForm() {
     formState: { errors },
   } = form
 
+  const hasNameError = Boolean(errors.name)
+  const hasEmailError = Boolean(errors.email)
+  const hasSubjectError = Boolean(errors.subject)
+  const hasMessageError = Boolean(errors.message)
+
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-6" noValidate autoComplete="off">
+    <form onSubmit={onSubmit} className="flex w-full flex-col gap-6" noValidate autoComplete="off">
       {/* Honeypot field for bot spam deterrence */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
         <label htmlFor="contact-bot-field">Do not fill this field</label>
@@ -33,27 +38,27 @@ export const ContactForm = memo(function ContactForm() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Field data-invalid={Boolean(errors.name)}>
+      <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+        <Field data-invalid={hasNameError}>
           <FieldLabel htmlFor="contact-name">Name</FieldLabel>
           <Input
             id="contact-name"
             maxLength={100}
             autoComplete="off"
             placeholder="Your name"
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'contact-name-error' : undefined}
-            className={cn(errors.name && ERROR_INPUT_CLASSES)}
+            aria-invalid={hasNameError}
+            aria-describedby={hasNameError ? 'contact-name-error' : undefined}
+            className={cn(hasNameError && ERROR_INPUT_CLASSES)}
             {...register('name')}
           />
-          {errors.name?.message && (
+          {errors.name?.message ? (
             <FieldError id="contact-name-error" className={ERROR_MESSAGE_CLASSES}>
               {errors.name.message}
             </FieldError>
-          )}
+          ) : null}
         </Field>
 
-        <Field data-invalid={Boolean(errors.email)}>
+        <Field data-invalid={hasEmailError}>
           <FieldLabel htmlFor="contact-email">Email</FieldLabel>
           <Input
             id="contact-email"
@@ -61,39 +66,39 @@ export const ContactForm = memo(function ContactForm() {
             maxLength={254}
             autoComplete="off"
             placeholder="name@example.com"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'contact-email-error' : undefined}
-            className={cn(errors.email && ERROR_INPUT_CLASSES)}
+            aria-invalid={hasEmailError}
+            aria-describedby={hasEmailError ? 'contact-email-error' : undefined}
+            className={cn(hasEmailError && ERROR_INPUT_CLASSES)}
             {...register('email')}
           />
-          {errors.email?.message && (
+          {errors.email?.message ? (
             <FieldError id="contact-email-error" className={ERROR_MESSAGE_CLASSES}>
               {errors.email.message}
             </FieldError>
-          )}
+          ) : null}
         </Field>
       </div>
 
-      <Field data-invalid={Boolean(errors.subject)}>
+      <Field data-invalid={hasSubjectError}>
         <FieldLabel htmlFor="contact-subject">Subject</FieldLabel>
         <Input
           id="contact-subject"
           maxLength={150}
           autoComplete="off"
           placeholder="Brief message summary"
-          aria-invalid={Boolean(errors.subject)}
-          aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-          className={cn(errors.subject && ERROR_INPUT_CLASSES)}
+          aria-invalid={hasSubjectError}
+          aria-describedby={hasSubjectError ? 'contact-subject-error' : undefined}
+          className={cn(hasSubjectError && ERROR_INPUT_CLASSES)}
           {...register('subject')}
         />
-        {errors.subject?.message && (
+        {errors.subject?.message ? (
           <FieldError id="contact-subject-error" className={ERROR_MESSAGE_CLASSES}>
             {errors.subject.message}
           </FieldError>
-        )}
+        ) : null}
       </Field>
 
-      <Field data-invalid={Boolean(errors.message)}>
+      <Field data-invalid={hasMessageError} className="w-full">
         <FieldLabel htmlFor="contact-message">Message</FieldLabel>
         <Textarea
           id="contact-message"
@@ -101,16 +106,16 @@ export const ContactForm = memo(function ContactForm() {
           maxLength={3000}
           autoComplete="off"
           placeholder="Detailed description of your inquiry or project scope"
-          className={cn('min-h-54 resize-y md:min-h-54', errors.message && ERROR_INPUT_CLASSES)}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? 'contact-message-error' : undefined}
+          className={cn('min-h-52 w-full resize-y', hasMessageError && ERROR_INPUT_CLASSES)}
+          aria-invalid={hasMessageError}
+          aria-describedby={hasMessageError ? 'contact-message-error' : undefined}
           {...register('message')}
         />
-        {errors.message?.message && (
+        {errors.message?.message ? (
           <FieldError id="contact-message-error" className={ERROR_MESSAGE_CLASSES}>
             {errors.message.message}
           </FieldError>
-        )}
+        ) : null}
       </Field>
 
       <footer className="pt-2">
