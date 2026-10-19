@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import {
   SiAndroidstudio,
   SiDocker,
@@ -32,77 +32,55 @@ import {
   Zap,
 } from 'lucide-react'
 
+type IconComponent = ComponentType<{
+  className?: string
+  'aria-hidden'?: boolean | 'true' | 'false'
+}>
+
+const SKILL_ICON_MAP: Readonly<Record<string, IconComponent>> = {
+  // Core Skills
+  Agile: Workflow,
+  SDLC: Layers,
+  'Power Automate': Zap,
+  'Shell Scripting (Bash)': SiGnubash,
+
+  // Frontend
+  HTML5: SiHtml5,
+  'Tailwind CSS': SiTailwindcss,
+  JavaScript: SiJavascript,
+  TypeScript: SiTypescript,
+  'React.js': SiReact,
+  'Grommet UI': Component,
+
+  // Backend & Database
+  FastAPI: SiFastapi,
+  'RESTful API': Server,
+  Postman: SiPostman,
+  Swagger: SiSwagger,
+  SQL: Database,
+
+  // DevOps
+  Linux: SiLinux,
+  Docker: SiDocker,
+  Kubernetes: SiKubernetes,
+  Jenkins: SiJenkins,
+  Prometheus: SiPrometheus,
+  Grafana: SiGrafana,
+  Loki: FileText,
+
+  // Tools
+  JIRA: SiJira,
+  SPIRA: CheckSquare,
+  Git: SiGit,
+  Vim: SiVim,
+  VSC: TbBrandVscode,
+  'Android Studios': SiAndroidstudio,
+}
+
 export function getSkillIcon(name: string): ReactNode {
-  const iconClass = 'size-3.5 shrink-0'
-
-  switch (name) {
-    // Core Skills
-    case 'Agile':
-      return <Workflow className={iconClass} aria-hidden="true" />
-    case 'SDLC':
-      return <Layers className={iconClass} aria-hidden="true" />
-    case 'Power Automate':
-      return <Zap className={iconClass} aria-hidden="true" />
-    case 'Shell Scripting (Bash)':
-      return <SiGnubash className={iconClass} aria-hidden="true" />
-
-    // Frontend
-    case 'HTML5':
-      return <SiHtml5 className={iconClass} aria-hidden="true" />
-    case 'Tailwind CSS':
-      return <SiTailwindcss className={iconClass} aria-hidden="true" />
-    case 'JavaScript':
-      return <SiJavascript className={iconClass} aria-hidden="true" />
-    case 'TypeScript':
-      return <SiTypescript className={iconClass} aria-hidden="true" />
-    case 'React.js':
-      return <SiReact className={iconClass} aria-hidden="true" />
-    case 'Grommet UI':
-      return <Component className={iconClass} aria-hidden="true" />
-
-    // Backend & Database
-    case 'FastAPI':
-      return <SiFastapi className={iconClass} aria-hidden="true" />
-    case 'RESTful API':
-      return <Server className={iconClass} aria-hidden="true" />
-    case 'Postman':
-      return <SiPostman className={iconClass} aria-hidden="true" />
-    case 'Swagger':
-      return <SiSwagger className={iconClass} aria-hidden="true" />
-    case 'SQL':
-      return <Database className={iconClass} aria-hidden="true" />
-
-    // Devops
-    case 'Linux':
-      return <SiLinux className={iconClass} aria-hidden="true" />
-    case 'Docker':
-      return <SiDocker className={iconClass} aria-hidden="true" />
-    case 'Kubernetes':
-      return <SiKubernetes className={iconClass} aria-hidden="true" />
-    case 'Jenkins':
-      return <SiJenkins className={iconClass} aria-hidden="true" />
-    case 'Prometheus':
-      return <SiPrometheus className={iconClass} aria-hidden="true" />
-    case 'Grafana':
-      return <SiGrafana className={iconClass} aria-hidden="true" />
-    case 'Loki':
-      return <FileText className={iconClass} aria-hidden="true" />
-
-    // Tools
-    case 'JIRA':
-      return <SiJira className={iconClass} aria-hidden="true" />
-    case 'SPIRA':
-      return <CheckSquare className={iconClass} aria-hidden="true" />
-    case 'Git':
-      return <SiGit className={iconClass} aria-hidden="true" />
-    case 'Vim':
-      return <SiVim className={iconClass} aria-hidden="true" />
-    case 'VSC':
-      return <TbBrandVscode className={iconClass} aria-hidden="true" />
-    case 'Android Studios':
-      return <SiAndroidstudio className={iconClass} aria-hidden="true" />
-
-    default:
-      return null
+  const Icon = SKILL_ICON_MAP[name]
+  if (!Icon) {
+    return null
   }
+  return <Icon className="size-3.5 shrink-0" aria-hidden="true" />
 }

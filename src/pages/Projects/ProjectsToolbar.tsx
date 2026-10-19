@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useCallback } from 'react'
 import { ArrowUpDown, Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -34,9 +34,9 @@ export const ProjectsToolbar = memo(function ProjectsToolbar({
   sortDirection,
   onSortDirectionChange,
 }: ProjectsToolbarProps) {
-  const toggleSort = () => {
+  const toggleSort = useCallback(() => {
     onSortDirectionChange(sortDirection === 'desc' ? 'asc' : 'desc')
-  }
+  }, [sortDirection, onSortDirectionChange])
 
   const sortLabel = `Sort: Year (${sortDirection})`
 

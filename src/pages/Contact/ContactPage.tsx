@@ -3,9 +3,22 @@ import { useLocalTime } from '@/hooks/useLocalTime'
 import { Clock } from 'lucide-react'
 import { ContactForm } from './ContactForm'
 
-export default function ContactPage() {
+function ContactTimeDisplay() {
   const localTime = useLocalTime()
+  return (
+    <div className="flex items-center gap-1.5">
+      <Clock className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
+      <span className="text-foreground font-medium">
+        {localTime.time} {localTime.timezone}
+      </span>
+      <span className="text-muted-foreground text-xs">
+        · {localTime.statusText} ({localTime.utcOffset})
+      </span>
+    </div>
+  )
+}
 
+export default function ContactPage() {
   return (
     <>
       <meta
@@ -43,15 +56,7 @@ export default function ContactPage() {
               <span className="text-muted-foreground text-xs">
                 Operating Timezone &amp; Local Time
               </span>
-              <div className="flex items-center gap-1.5">
-                <Clock className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
-                <span className="text-foreground font-medium">
-                  {localTime.time} {localTime.timezone}
-                </span>
-                <span className="text-muted-foreground text-xs">
-                  · {localTime.statusText} ({localTime.utcOffset})
-                </span>
-              </div>
+              <ContactTimeDisplay />
             </div>
             <div className="flex flex-col gap-0.5">
               <span className="text-muted-foreground text-xs">Response Window</span>

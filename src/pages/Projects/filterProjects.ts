@@ -7,19 +7,25 @@ export function filterProjects(
 ): Project[] {
   const query = filters.search.trim().toLowerCase()
   const typeFilter = filters.selectedType
+  const hasQuery = query.length > 0
+  const isTypeFiltered = Boolean(typeFilter && typeFilter !== 'all')
 
   const filtered = allProjects.filter((project) => {
-    const matchesSearch =
-      query.length === 0 ||
+    if (isTypeFiltered && project.type !== typeFilter) {
+      return false
+    }
+
+    if (!hasQuery) {
+      return true
+    }
+
+    return (
       project.title.toLowerCase().includes(query) ||
       project.tagline.toLowerCase().includes(query) ||
       project.description.toLowerCase().includes(query) ||
       project.tech.some((t) => t.toLowerCase().includes(query)) ||
       Boolean(project.type?.toLowerCase().includes(query))
-
-    const matchesType = !typeFilter || typeFilter === 'all' || project.type === typeFilter
-
-    return matchesSearch && matchesType
+    )
   })
 
   filtered.sort((a, b) => {

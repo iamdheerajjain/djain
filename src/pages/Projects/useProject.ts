@@ -7,12 +7,14 @@ export interface UseProjectReturn {
   readonly notFound: boolean
 }
 
+const projectMap = new Map<string, Project>(projects.map((project) => [project.id, project]))
+
 export function useProject(id: string | undefined): UseProjectReturn {
   const project = useMemo(() => {
     if (!id) {
       return undefined
     }
-    return projects.find((p) => p.id === id)
+    return projectMap.get(id)
   }, [id])
 
   return {

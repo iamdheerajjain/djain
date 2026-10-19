@@ -137,6 +137,8 @@ const projectColumns: readonly ColumnDef<Project>[] = [
   },
 ]
 
+const coreRowModel = getCoreRowModel<Project>()
+
 export interface ProjectsTableProps {
   readonly projects: readonly Project[]
 }
@@ -145,7 +147,7 @@ export const ProjectsTable = memo(function ProjectsTable({ projects }: ProjectsT
   const table = useReactTable({
     data: projects as Project[],
     columns: projectColumns as ColumnDef<Project>[],
-    getCoreRowModel: getCoreRowModel(),
+    getCoreRowModel: coreRowModel,
   })
 
   if (projects.length === 0) {

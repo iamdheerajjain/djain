@@ -10,21 +10,20 @@ import { ROUTES } from '@/data/routes'
 import { SocialLinks } from '@/components/SocialLinks'
 import { useTheme } from '@/hooks/useTheme'
 import { Menu, Moon, Sun } from 'lucide-react'
-import { useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useCallback, useState } from 'react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 
 export default function RootLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { theme, resolvedTheme, setTheme } = useTheme()
-  const location = useLocation()
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     if (theme === 'system') {
       setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
     } else {
       setTheme(theme === 'dark' ? 'light' : 'dark')
     }
-  }
+  }, [theme, resolvedTheme, setTheme])
 
   const isDarkMode = resolvedTheme === 'dark'
 

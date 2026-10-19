@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { skills } from '@/data/skills'
@@ -7,7 +8,7 @@ import { getSkillIcon } from './SkillIcons'
 const groupedSkills = groupBy(skills, (s) => s.category)
 const categories = Object.keys(groupedSkills) as (keyof typeof groupedSkills)[]
 
-export function AboutTabs() {
+export const AboutTabs = memo(function AboutTabs() {
   return (
     <div className="w-full">
       <Tabs defaultValue="background" className="w-full">
@@ -60,7 +61,7 @@ export function AboutTabs() {
 
         <TabsContent value="skills" className="flex flex-col gap-8">
           {categories.map((category) => {
-            const categorySkills = groupedSkills[category] || []
+            const categorySkills = groupedSkills[category] ?? []
             return (
               <section key={category} className="flex flex-col gap-3">
                 <h3 className="text-foreground text-sm font-semibold tracking-wide">{category}</h3>
@@ -84,4 +85,4 @@ export function AboutTabs() {
       </Tabs>
     </div>
   )
-}
+})

@@ -6,9 +6,19 @@ import { useLocalTime } from '@/hooks/useLocalTime'
 import { Clock, MapPin } from 'lucide-react'
 import { AboutTabs } from './AboutTabs'
 
-export default function AboutPage() {
+function ProfileTimeDisplay() {
   const localTime = useLocalTime()
+  return (
+    <div className="flex items-center gap-1">
+      <Clock className="size-3.5 shrink-0" aria-hidden="true" />
+      <span>
+        {localTime.time} {localTime.timezone}
+      </span>
+    </div>
+  )
+}
 
+export default function AboutPage() {
   return (
     <>
       <meta
@@ -34,12 +44,7 @@ export default function AboutPage() {
                 <span>{profile.location}</span>
               </div>
               <span className="hidden sm:inline">·</span>
-              <div className="flex items-center gap-1">
-                <Clock className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {localTime.time} {localTime.timezone}
-                </span>
-              </div>
+              <ProfileTimeDisplay />
             </div>
 
             <Separator className="my-2" />
