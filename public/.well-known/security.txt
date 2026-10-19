@@ -1,0 +1,5 @@
+Contact: mailto:djprakul2004@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://dheeraj.tech/.well-known/security.txt
+Policy: If you identify any security issue or vulnerability, please send a responsible disclosure report to the contact email above.

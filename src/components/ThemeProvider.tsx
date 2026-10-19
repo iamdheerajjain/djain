@@ -1,0 +1,103 @@
+import * as React from 'react'
+
+export type Theme = 'light' | 'dark' | 'system'
+
+export interface ThemeContextValue {
+  readonly theme: Theme
+  readonly resolvedTheme: 'light' | 'dark'
+  readonly setTheme: (theme: Theme) => void
+}
+
+const STORAGE_KEY = 'portfolio-theme'
+
+export const ThemeContext = React.createContext<ThemeContextValue | undefined>(undefined)
+
+export interface ThemeProviderProps {
+  readonly children: React.ReactNode
+  readonly defaultTheme?: Theme
+  readonly storageKey?: string
+}
+
+function getSystemTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') {
+    return 'light'
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+function subscribeSystemTheme(callback: () => void): () => void {
+  if (typeof window === 'undefined') {
+    return () => {
+      /* no-op in non-browser environments */
+    }
+  }
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+  mediaQuery.addEventListener('change', callback)
+  return () => mediaQuery.removeEventListener('change', callback)
+}
+
+function getSystemThemeSnapshot(): 'light' | 'dark' {
+  return getSystemTheme()
+}
+
+function getSystemThemeServerSnapshot(): 'light' | 'dark' {
+  return 'light'
+}
+
+export function ThemeProvider({
+  children,
+  defaultTheme = 'system',
+  storageKey = STORAGE_KEY,
+}: ThemeProviderProps) {
+  const [theme, setThemeState] = React.useState<Theme>(() => {
+    if (typeof window === 'undefined') {
+      return defaultTheme
+    }
+    try {
+      const stored = localStorage.getItem(storageKey)
+      if (stored === 'light' || stored === 'dark' || stored === 'system') {
+        return stored
+      }
+    } catch {
+      // Fallback if storage access is restricted
+    }
+    return defaultTheme
+  })
+
+  const systemTheme = React.useSyncExternalStore(
+    subscribeSystemTheme,
+    getSystemThemeSnapshot,
+    getSystemThemeServerSnapshot,
+  )
+
+  const resolvedTheme = theme === 'system' ? systemTheme : theme
+
+  React.useEffect(() => {
+    const root = document.documentElement
+    root.classList.remove('light', 'dark')
+    root.classList.add(resolvedTheme)
+  }, [resolvedTheme])
+
+  const setTheme = React.useCallback(
+    (newTheme: Theme) => {
+      try {
+        localStorage.setItem(storageKey, newTheme)
+      } catch {
+        // Fallback
+      }
+      setThemeState(newTheme)
+    },
+    [storageKey],
+  )
+
+  const value = React.useMemo(
+    () => ({
+      theme,
+      resolvedTheme,
+      setTheme,
+    }),
+    [theme, resolvedTheme, setTheme],
+  )
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+}

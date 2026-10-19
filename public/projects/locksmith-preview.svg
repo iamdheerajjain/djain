@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="100%" height="100%" fill="none">
+  <!-- Background -->
+  <rect width="1200" height="750" fill="#09090b"/>
+
+  <!-- Subtle Grid Pattern -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#27272a" stroke-width="0.5" stroke-opacity="0.6"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+
+  <!-- Window Header Bar -->
+  <rect x="60" y="40" width="1080" height="48" rx="8" fill="#18181b" stroke="#27272a" stroke-width="1"/>
+  <circle cx="92" cy="64" r="6" fill="#ef4444"/>
+  <circle cx="112" cy="64" r="6" fill="#eab308"/>
+  <circle cx="132" cy="64" r="6" fill="#22c55e"/>
+  <text x="170" y="69" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="500">
+    Locksmith - Full-Stack Password Generator &amp; Automated Credential Dispatch Architecture
+  </text>
+  <rect x="940" y="52" width="180" height="24" rx="4" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-width="1"/>
+  <text x="1030" y="68" fill="#2563EB" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+    DOCKERIZED &amp; PRODUCTION READY
+  </text>
+
+  <!-- Main Canvas Container -->
+  <rect x="60" y="104" width="1080" height="590" rx="8" fill="#111113" stroke="#27272a" stroke-width="1"/>
+
+  <!-- Column 1: Frontend Client (React 18 + Vite + Tailwind CSS) -->
+  <g transform="translate(100, 140)">
+    <rect width="280" height="340" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
+    <rect x="16" y="16" width="32" height="32" rx="4" fill="#2563EB" fill-opacity="0.2"/>
+    <circle cx="32" cy="32" r="8" stroke="#2563EB" stroke-width="2" fill="none"/>
+    <text x="60" y="32" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="15" font-weight="600">Frontend Client</text>
+    <text x="60" y="48" fill="#71717a" font-family="'IBM Plex Sans', sans-serif" font-size="12">React 18 &amp; Vite (Port 3000)</text>
+    <line x1="16" y1="62" x2="264" y2="62" stroke="#27272a" stroke-width="1"/>
+
+    <!-- UI Feature Blocks -->
+    <g transform="translate(16, 76)">
+      <rect width="248" height="42" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+      <circle cx="20" cy="21" r="4" fill="#22c55e"/>
+      <text x="34" y="25" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="500">Passay Policy Configurator</text>
+    </g>
+    <g transform="translate(16, 128)">
+      <rect width="248" height="42" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+      <circle cx="20" cy="21" r="4" fill="#22c55e"/>
+      <text x="34" y="25" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="500">Real-Time Entropy Meter</text>
+    </g>
+    <g transform="translate(16, 180)">
+      <rect width="248" height="42" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+      <circle cx="20" cy="21" r="4" fill="#22c55e"/>
+      <text x="34" y="25" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="500">Automated Mail Modal</text>
+    </g>
+    <g transform="translate(16, 232)">
+      <rect width="248" height="42" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+      <circle cx="20" cy="21" r="4" fill="#22c55e"/>
+      <text x="34" y="25" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="500">Export Controls (PDF &amp; CSV)</text>
+    </g>
+    <g transform="translate(16, 284)">
+      <rect width="248" height="40" rx="4" fill="#1f1f23" stroke="#2563EB" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="20" y="24" fill="#2563EB" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">Vercel &amp; Docker Production Ready</text>
+    </g>
+  </g>
+
+  <!-- Flow Arrow: Frontend -> Docker Bridge / Backend -->
+  <path d="M 380 280 L 460 280" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="420" y="270" fill="#2563EB" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600" text-anchor="middle">REST API</text>
+
+  <!-- Column 2: Docker Compose Orchestration -->
+  <g transform="translate(470, 140)">
+    <rect width="260" height="340" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
+    <rect x="16" y="16" width="32" height="32" rx="4" fill="#2563EB" fill-opacity="0.2"/>
+    <rect x="22" y="22" width="20" height="20" rx="2" stroke="#2563EB" stroke-width="2" fill="none"/>
+    <text x="60" y="32" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="15" font-weight="600">Docker Compose</text>
+    <text x="60" y="48" fill="#71717a" font-family="'IBM Plex Sans', sans-serif" font-size="12">Multi-Container Runtime</text>
+    <line x1="16" y1="62" x2="244" y2="62" stroke="#27272a" stroke-width="1"/>
+
+    <!-- Network & Container details -->
+    <rect x="16" y="76" width="228" height="60" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+    <text x="28" y="98" fill="#2563EB" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">NETWORK BRIDGE</text>
+    <text x="28" y="116" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12">locksmith-network (isolated)</text>
+
+    <rect x="16" y="146" width="228" height="52" rx="4" fill="#1f1f23" stroke="#3f3f46" stroke-width="1"/>
+    <circle cx="30" cy="172" r="4" fill="#22c55e"/>
+    <text x="44" y="167" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600">locksmith-frontend</text>
+    <text x="44" y="184" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Vite Dev &amp; NGINX Prod</text>
+
+    <rect x="16" y="208" width="228" height="52" rx="4" fill="#1f1f23" stroke="#3f3f46" stroke-width="1"/>
+    <circle cx="30" cy="234" r="4" fill="#22c55e"/>
+    <text x="44" y="229" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600">locksmith-backend</text>
+    <text x="44" y="246" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Spring Boot 3 (Port 8080)</text>
+
+    <rect x="16" y="270" width="228" height="52" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+    <text x="28" y="292" fill="#22c55e" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">CONTAINER HEALTHCHECKS</text>
+    <text x="28" y="308" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Actuator probe interval: 30s</text>
+  </g>
+
+  <!-- Flow Arrow: Compose -> Backend Core -->
+  <path d="M 730 280 L 800 280" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="765" y="270" fill="#2563EB" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600" text-anchor="middle">SERVICE</text>
+
+  <!-- Column 3: Backend Services (Spring Boot 3 + Java 17) -->
+  <g transform="translate(810, 140)">
+    <rect width="290" height="510" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
+    <text x="20" y="34" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="16" font-weight="600">Spring Boot 3 API</text>
+    <text x="20" y="52" fill="#71717a" font-family="'IBM Plex Sans', sans-serif" font-size="12">Java 17 &amp; Microservices Architecture</text>
+    <line x1="20" y1="66" x2="270" y2="66" stroke="#27272a" stroke-width="1"/>
+
+    <!-- Service Modules -->
+    <rect x="20" y="78" width="250" height="66" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+    <text x="36" y="98" fill="#2563EB" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">PASSAY CRYPTOGRAPHIC ENGINE</text>
+    <text x="36" y="116" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Rule-Based Entropy Generation</text>
+    <text x="36" y="132" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Upper, Lower, Digits, Special Characters</text>
+
+    <rect x="20" y="154" width="250" height="66" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+    <text x="36" y="174" fill="#22c55e" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">EXPORT GENERATION SERVICE</text>
+    <text x="36" y="192" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Apache PDFBox &amp; Commons CSV</text>
+    <text x="36" y="208" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Instant formatted credential exports</text>
+
+    <rect x="20" y="230" width="250" height="66" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+    <text x="36" y="250" fill="#3b82f6" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">SPRING MAIL DISPATCHER</text>
+    <text x="36" y="268" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Automated SMTP Mail Service</text>
+    <text x="36" y="284" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Secure credential delivery to user inbox</text>
+
+    <rect x="20" y="306" width="250" height="66" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+    <text x="36" y="326" fill="#eab308" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">TEMPLATE &amp; LIFECYCLE MANAGEMENT</text>
+    <text x="36" y="344" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Password Templates &amp; Expiration</text>
+    <text x="36" y="360" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Configurable credential rotation intervals</text>
+
+    <rect x="20" y="382" width="250" height="66" rx="4" fill="#27272a" stroke="#3f3f46" stroke-width="1"/>
+    <text x="36" y="402" fill="#a855f7" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600">SPRING BOOT ACTUATOR</text>
+    <text x="36" y="420" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="12">/actuator/health &amp; Metrics</text>
+    <text x="36" y="436" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="11">Docker health probes &amp; status telemetry</text>
+  </g>
+
+  <!-- Bottom Panel: REST API Endpoints -->
+  <g transform="translate(100, 500)">
+    <rect width="630" height="150" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
+    <text x="20" y="28" fill="#fafafa" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="600">REST API Endpoints (Spring Web)</text>
+    <line x1="20" y1="38" x2="610" y2="38" stroke="#27272a" stroke-width="1"/>
+
+    <g transform="translate(20, 52)">
+      <text x="0" y="16" fill="#2563EB" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600">POST /api/generate</text>
+      <text x="170" y="16" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Generate passwords with Passay character rules</text>
+
+      <text x="0" y="40" fill="#22c55e" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600">POST /api/send-mail</text>
+      <text x="170" y="40" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Dispatch generated credentials via SMTP email</text>
+
+      <text x="0" y="64" fill="#3b82f6" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600">POST /api/export/pdf</text>
+      <text x="170" y="64" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Generate downloadable PDF via Apache PDFBox</text>
+
+      <text x="0" y="88" fill="#eab308" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="600">POST /api/export/csv</text>
+      <text x="170" y="88" fill="#a1a1aa" font-family="'IBM Plex Sans', sans-serif" font-size="12">Export credentials to formatted CSV data file</text>
+    </g>
+  </g>
+</svg>
