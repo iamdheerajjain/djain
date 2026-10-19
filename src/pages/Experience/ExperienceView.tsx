@@ -1,7 +1,34 @@
+import type { ComponentType, ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { experience } from '@/data/experience'
-import { Award, Calendar, MapPin } from 'lucide-react'
+import { Award, Calendar, CheckCircle2, CheckSquare, MapPin, Server, Workflow } from 'lucide-react'
+import { SiJest, SiJira, SiReact, SiTestinglibrary, SiTypescript } from 'react-icons/si'
+
+type IconComponent = ComponentType<{
+  className?: string
+  'aria-hidden'?: boolean | 'true' | 'false'
+}>
+
+const EXPERIENCE_TECH_ICON_MAP: Readonly<Record<string, IconComponent>> = {
+  'React.js': SiReact,
+  TypeScript: SiTypescript,
+  Jest: SiJest,
+  'Agile Sprints': Workflow,
+  'React Testing Library': SiTestinglibrary,
+  'REST APIs': Server,
+  'UAT & SIT': CheckCircle2,
+  SPIRA: CheckSquare,
+  JIRA: SiJira,
+}
+
+function getExperienceTechIcon(name: string): ReactNode {
+  const Icon = EXPERIENCE_TECH_ICON_MAP[name]
+  if (!Icon) {
+    return null
+  }
+  return <Icon className="size-3.5 shrink-0" aria-hidden="true" />
+}
 
 const ACCOLADE_PREFIX_REGEX = /^Accolade Award\s*(for\s*)?/i
 
@@ -70,16 +97,20 @@ export function ExperienceView() {
             <div className="flex w-full flex-col gap-2">
               <span className="text-muted-foreground text-xs font-medium">Technologies</span>
               <ul className="flex list-none flex-wrap gap-2 p-0">
-                {item.skills.map((skill) => (
-                  <li key={skill}>
-                    <Badge
-                      variant="outline"
-                      className="flex h-auto items-center px-3 py-1 text-sm font-medium"
-                    >
-                      {skill}
-                    </Badge>
-                  </li>
-                ))}
+                {item.skills.map((skill) => {
+                  const icon = getExperienceTechIcon(skill)
+                  return (
+                    <li key={skill}>
+                      <Badge
+                        variant="outline"
+                        className="flex h-auto items-center gap-1.5 px-3 py-1 text-sm font-medium"
+                      >
+                        {icon}
+                        <span>{skill}</span>
+                      </Badge>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           </header>

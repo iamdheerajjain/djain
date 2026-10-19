@@ -17,7 +17,7 @@ export const experience: readonly Experience[] = [
       'Integrated 27+ backend REST APIs and 3 document print services end-to-end across quote generation, user management, and quoting flows.',
       'Authored automated unit and integration tests using Jest and React Testing Library (RTL); resolved 20+ UAT/SIT defects across all severities with live client walkthroughs.',
       'Proactively flagged design discrepancies and reported 5–10 pre-UAT bugs directly to QA, preventing downstream defect escapes.',
-      'Supported team fulfillment by screening and scheduling 4 engineers who successfully onboarded to the project; maintained technical MOMs and sprint documentation.',
+      'Supported team fulfillment by screening and scheduling 4 engineers who successfully onboarded to the project; maintained technical MOMs for SME/client discussions and kept sprint user story documentation up to date.',
     ],
     skills: [
       'React.js',
@@ -27,7 +27,7 @@ export const experience: readonly Experience[] = [
       'React Testing Library',
       'REST APIs',
       'UAT & SIT',
-      'Figma',
+      'SPIRA',
       'JIRA',
     ],
   },
