@@ -58,7 +58,7 @@ export function ContactForm() {
           rows={8}
           maxLength={3000}
           placeholder="Detailed description of your inquiry or project scope"
-          className="min-h-63 resize-y md:min-h-63"
+          className="min-h-54 resize-y md:min-h-54"
           {...register('message')}
         />
       </Field>

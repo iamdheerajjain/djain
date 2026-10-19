@@ -1,7 +1,16 @@
+import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { useLocalTime } from '@/hooks/useLocalTime'
-import { Clock } from 'lucide-react'
+import { Cloud, Cpu, Clock, Database, Infinity as InfinityIcon, Layers } from 'lucide-react'
 import { ContactForm } from './ContactForm'
+
+const COLLABORATION_AREAS = [
+  { name: 'Full Stack Development', icon: Layers },
+  { name: 'Devops', icon: InfinityIcon },
+  { name: 'Systems', icon: Cpu },
+  { name: 'Cloud Architecture', icon: Cloud },
+  { name: 'Database', icon: Database },
+] as const
 
 function ContactTimeDisplay() {
   const localTime = useLocalTime()
@@ -45,7 +54,7 @@ export default function ContactPage() {
               <span className="text-foreground font-medium">Open to SDE &amp; DevOps Roles</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground text-xs">Location</span>
+              <span className="text-muted-foreground text-xs">Current Location</span>
               <span className="text-foreground font-medium">Bengaluru, Karnataka, India</span>
             </div>
             <div className="flex flex-col gap-0.5">
@@ -63,6 +72,26 @@ export default function ContactPage() {
               <span className="text-foreground font-medium">Within 24–48 business hours</span>
             </div>
           </section>
+
+          <Separator className="w-full" />
+
+          {/* Collaboration Areas */}
+          <div className="flex w-full flex-col gap-2">
+            <span className="text-muted-foreground text-xs font-medium">Collaboration Areas</span>
+            <ul className="flex list-none flex-wrap gap-2 p-0">
+              {COLLABORATION_AREAS.map(({ name, icon: Icon }) => (
+                <li key={name}>
+                  <Badge
+                    variant="outline"
+                    className="flex h-auto items-center gap-1.5 px-3 py-1 text-sm font-medium"
+                  >
+                    <Icon className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{name}</span>
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
         </header>
 
         {/* Right column: Message form */}
