@@ -29,7 +29,13 @@ export default function AboutPage() {
         {/* Left column: Sticky hero identity with prominent portrait */}
         <header className="flex flex-col items-start gap-4 md:sticky md:top-24 md:col-span-5 md:self-start lg:col-span-4">
           <Avatar className="border-border lg:size80 size-65 self-start border md:size-72">
-            <AvatarImage src="/avatar.jpg" alt={profile.name} />
+            <AvatarImage
+              src="/avatar.webp"
+              alt={profile.name}
+              width={320}
+              height={320}
+              fetchPriority="high"
+            />
             <AvatarFallback className="text-foreground font-semibold">DJ</AvatarFallback>
           </Avatar>
 

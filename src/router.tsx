@@ -5,12 +5,14 @@ import RootLayout from '@/components/layout/RootLayout'
 import { RouteErrorFallback } from '@/components/layout/RouteErrorFallback'
 import { ROUTES } from '@/data/routes'
 
-const AboutPage = lazy(() => import('@/pages/About/AboutPage'))
-const ProjectsPage = lazy(() => import('@/pages/Projects/ProjectsPage'))
-const ProjectDetailPage = lazy(() => import('@/pages/Projects/ProjectDetailPage'))
-const ExperiencePage = lazy(() => import('@/pages/Experience/ExperiencePage'))
-const ContactPage = lazy(() => import('@/pages/Contact/ContactPage'))
-const NotFoundPage = lazy(() => import('@/pages/NotFound/NotFoundPage'))
+import { routeLoaders } from '@/routes.config'
+
+const AboutPage = lazy(routeLoaders.about)
+const ProjectsPage = lazy(routeLoaders.projects)
+const ProjectDetailPage = lazy(routeLoaders.projectDetail)
+const ExperiencePage = lazy(routeLoaders.experience)
+const ContactPage = lazy(routeLoaders.contact)
+const NotFoundPage = lazy(routeLoaders.notFound)
 
 function RouteLoadingFallback() {
   return (

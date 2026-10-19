@@ -42,7 +42,7 @@ export function ExperienceView() {
       {experience.map((item) => (
         <article
           key={item.id}
-          className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 lg:gap-12"
+          className="content-visibility-auto grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 lg:gap-12"
         >
           {/* Left Column (Sticky Rail): Role, Company, Period, Location, Award & Tech Stack */}
           <header className="flex flex-col items-start gap-4 md:sticky md:top-24 md:col-span-5 md:self-start lg:col-span-4">

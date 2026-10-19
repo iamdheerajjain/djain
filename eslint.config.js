@@ -13,6 +13,7 @@ export default tseslint.config(
       'node_modules',
       '.husky',
       'coverage',
+      'public/**',
       '*.config.js',
       '*.config.ts',
       'eslint.config.js',

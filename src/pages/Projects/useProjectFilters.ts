@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useDeferredValue } from 'react'
 import { projects } from '@/data/projects'
 import type { Project } from '@/types/portfolio'
 import type { ProjectFilterState, SortDirection } from './projects.types'
@@ -11,6 +11,8 @@ export function useProjectFilters(initialProjects: readonly Project[] = projects
     sortDirection: 'desc',
   })
 
+  const deferredSearch = useDeferredValue(filters.search)
+
   const availableTypes = useMemo(() => {
     const set = new Set<string>()
     for (const project of initialProjects) {
@@ -21,9 +23,18 @@ export function useProjectFilters(initialProjects: readonly Project[] = projects
     return ['all', ...Array.from(set).sort()]
   }, [initialProjects])
 
+  const effectiveFilters = useMemo<ProjectFilterState>(
+    () => ({
+      search: deferredSearch,
+      selectedType: filters.selectedType,
+      sortDirection: filters.sortDirection,
+    }),
+    [filters.selectedType, filters.sortDirection, deferredSearch],
+  )
+
   const filteredProjects = useMemo(() => {
-    return filterProjects(initialProjects, filters)
-  }, [initialProjects, filters])
+    return filterProjects(initialProjects, effectiveFilters)
+  }, [initialProjects, effectiveFilters])
 
   const setSearch = useCallback((search: string) => {
     setFilters((prev) => (prev.search === search ? prev : { ...prev, search }))

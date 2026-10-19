@@ -163,7 +163,7 @@ export function ProjectDetailView({ project, notFound }: ProjectDetailViewProps)
       {/* Main Engineering Case Study: 2x2 Grid */}
       <section
         aria-label="Project Case Study"
-        className="grid w-full grid-cols-1 items-start gap-x-12 gap-y-10 md:grid-cols-2"
+        className="content-visibility-auto grid w-full grid-cols-1 items-start gap-x-12 gap-y-10 md:grid-cols-2"
       >
         <div className="flex flex-col gap-2">
           <h2 className="text-foreground text-lg font-semibold tracking-tight">

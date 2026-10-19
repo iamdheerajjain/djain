@@ -44,6 +44,46 @@ function getSystemThemeServerSnapshot(): 'light' | 'dark' {
   return 'light'
 }
 
+function disableTransitionsTemporarily(): () => void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') {
+    return () => {
+      /* no-op in non-browser environments */
+    }
+  }
+
+  const css = document.createElement('style')
+  css.appendChild(
+    document.createTextNode(
+      '*,*::before,*::after{-webkit-transition:none!important;-moz-transition:none!important;-o-transition:none!important;-ms-transition:none!important;transition:none!important}',
+    ),
+  )
+  document.head.appendChild(css)
+
+  return () => {
+    try {
+      void window.getComputedStyle(document.body).opacity
+    } catch {
+      /* no-op */
+    }
+
+    const restore = () => {
+      try {
+        if (css.parentNode) {
+          document.head.removeChild(css)
+        }
+      } catch {
+        /* no-op */
+      }
+    }
+
+    if (typeof requestAnimationFrame !== 'undefined') {
+      requestAnimationFrame(restore)
+    } else {
+      setTimeout(restore, 0)
+    }
+  }
+}
+
 export function ThemeProvider({
   children,
   defaultTheme = 'system',
@@ -74,8 +114,15 @@ export function ThemeProvider({
 
   React.useEffect(() => {
     const root = document.documentElement
+    const restoreTransitions = disableTransitionsTemporarily()
     root.classList.remove('light', 'dark')
     root.classList.add(resolvedTheme)
+    restoreTransitions()
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', resolvedTheme === 'dark' ? '#121214' : '#faf8f5')
+    }
   }, [resolvedTheme])
 
   const setTheme = React.useCallback(

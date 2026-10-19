@@ -10,6 +10,7 @@ import { ROUTES } from '@/data/routes'
 import { SocialLinks } from '@/components/SocialLinks'
 import { useTheme } from '@/hooks/useTheme'
 import { Menu, Moon, Sun } from 'lucide-react'
+import { prefetchRoute } from '@/hooks/usePrefetchRoute'
 import { useCallback, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
@@ -59,6 +60,8 @@ export default function RootLayout() {
                     <NavLink
                       to={item.href}
                       end={item.href === ROUTES.HOME}
+                      onMouseEnter={() => prefetchRoute(item.href)}
+                      onFocus={() => prefetchRoute(item.href)}
                       className={({ isActive }) =>
                         `hover:text-foreground focus-visible:ring-ring inline-flex h-9 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
                           isActive
@@ -125,6 +128,8 @@ export default function RootLayout() {
                       key={item.href}
                       to={item.href}
                       end={item.href === ROUTES.HOME}
+                      onMouseEnter={() => prefetchRoute(item.href)}
+                      onFocus={() => prefetchRoute(item.href)}
                       onClick={() => setMobileMenuOpen(false)}
                       className={({ isActive }) =>
                         `hover:bg-muted flex h-11 items-center rounded-md px-3 text-base font-medium transition-colors ${

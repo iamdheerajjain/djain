@@ -20,7 +20,7 @@ export const projects: readonly Project[] = [
       'TypeScript',
     ],
     repoUrl: 'https://github.com/iamdheerajjain/Clipbotic',
-    previewImage: '/projects/clipbotic-preview.png',
+    previewImage: '/projects/clipbotic-preview.webp',
     year: 2025,
     sections: {
       problem:
@@ -52,7 +52,7 @@ export const projects: readonly Project[] = [
       'TypeScript',
     ],
     repoUrl: 'https://github.com/iamdheerajjain/StudyBuddy',
-    previewImage: '/projects/studybuddy-preview.png',
+    previewImage: '/projects/studybuddy-preview.webp',
     year: 2025,
     sections: {
       problem:
@@ -116,7 +116,7 @@ export const projects: readonly Project[] = [
       'DevOps',
     ],
     repoUrl: 'https://github.com/iamdheerajjain/gitops',
-    previewImage: '/projects/gitops-preview.jpg',
+    previewImage: '/projects/gitops-preview.webp',
     year: 2024,
     sections: {
       problem:
@@ -160,7 +160,7 @@ export const projects: readonly Project[] = [
       'An open-source telemetry and observability stack built on Linux utilizing Prometheus for system metrics, Grafana for visualization, and Loki with Promtail for centralized log aggregation.',
     tech: ['Prometheus', 'Grafana', 'Loki', 'Promtail', 'Node Exporter', 'Linux', 'DevOps'],
     repoUrl: 'https://github.com/iamdheerajjain/LogMetrix',
-    previewImage: '/projects/logmetrix-preview.png',
+    previewImage: '/projects/logmetrix-preview.webp',
     year: 2024,
     sections: {
       problem:
@@ -182,7 +182,7 @@ export const projects: readonly Project[] = [
       'A minimal relational database engine built from scratch in C++ supporting dynamic schema definition, binary file record persistence, and interactive terminal data manipulation.',
     tech: ['C++', 'Database Internals', 'Binary Storage', 'Data Structures', 'Linux'],
     repoUrl: 'https://github.com/iamdheerajjain/NovaDB',
-    previewImage: '/projects/novadb-preview.png',
+    previewImage: '/projects/novadb-preview.webp',
     year: 2024,
     sections: {
       problem:
@@ -204,7 +204,7 @@ export const projects: readonly Project[] = [
       'A lightweight Unix shell clone written in C++ using POSIX system APIs (fork, execvp) for directory navigation, process management, and native Linux command execution.',
     tech: ['C++', 'Linux', 'POSIX APIs', 'Systems Programming'],
     repoUrl: 'https://github.com/iamdheerajjain/FluxShell',
-    previewImage: '/projects/fluxshell-preview.png',
+    previewImage: '/projects/fluxshell-preview.webp',
     year: 2023,
     sections: {
       problem:
