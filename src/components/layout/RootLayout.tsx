@@ -1,9 +1,4 @@
 import { Button } from '@/components/ui/button'
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuList,
-} from '@/components/ui/navigation-menu'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { siteConfig } from '@/data/site'
 import { ROUTES } from '@/data/routes'
@@ -53,29 +48,27 @@ export default function RootLayout() {
             aria-label="Primary desktop navigation"
             className="hidden items-center gap-6 md:flex"
           >
-            <NavigationMenu>
-              <NavigationMenuList className="gap-1">
-                {siteConfig.navItems.map((item) => (
-                  <NavigationMenuItem key={item.href}>
-                    <NavLink
-                      to={item.href}
-                      end={item.href === ROUTES.HOME}
-                      onMouseEnter={() => prefetchRoute(item.href)}
-                      onFocus={() => prefetchRoute(item.href)}
-                      className={({ isActive }) =>
-                        `hover:text-foreground focus-visible:ring-ring inline-flex h-9 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
-                          isActive
-                            ? 'text-foreground decoration-primary underline underline-offset-4'
-                            : 'text-muted-foreground'
-                        }`
-                      }
-                    >
-                      {item.title}
-                    </NavLink>
-                  </NavigationMenuItem>
-                ))}
-              </NavigationMenuList>
-            </NavigationMenu>
+            <ul className="m-0 flex list-none items-center gap-1 p-0">
+              {siteConfig.navItems.map((item) => (
+                <li key={item.href}>
+                  <NavLink
+                    to={item.href}
+                    end={item.href === ROUTES.HOME}
+                    onMouseEnter={() => prefetchRoute(item.href)}
+                    onFocus={() => prefetchRoute(item.href)}
+                    className={({ isActive }) =>
+                      `hover:text-foreground focus-visible:ring-ring inline-flex h-9 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
+                        isActive
+                          ? 'text-foreground decoration-primary underline underline-offset-4'
+                          : 'text-muted-foreground'
+                      }`
+                    }
+                  >
+                    {item.title}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
 
             {/* Theme Toggle Button */}
             <Button

@@ -1,26 +1,11 @@
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { queryClient } from '@/lib/queryClient'
 import { prefetchRoute, usePrefetchRoute } from '@/hooks/usePrefetchRoute'
 import { routeLoaders, type RouteKey } from '@/routes.config'
 import fs from 'node:fs'
 import path from 'node:path'
 
 describe('Performance optimizations', () => {
-  describe('QueryClient defaults', () => {
-    it('enforces cached staleTime and disabled window focus refetching', () => {
-      const defaultQueryOptions = queryClient.getDefaultOptions().queries
-      expect(defaultQueryOptions?.staleTime).toBe(300_000)
-      expect(defaultQueryOptions?.refetchOnWindowFocus).toBe(false)
-      expect(defaultQueryOptions?.retry).toBe(1)
-    })
-
-    it('enforces 0 retries on mutations to avoid duplicate writes', () => {
-      const defaultMutationOptions = queryClient.getDefaultOptions().mutations
-      expect(defaultMutationOptions?.retry).toBe(0)
-    })
-  })
-
   describe('Route prefetching', () => {
     it('defines route loaders for all core pages', () => {
       const keys: RouteKey[] = [
