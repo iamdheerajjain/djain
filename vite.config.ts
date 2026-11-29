@@ -24,6 +24,25 @@ export default defineConfig({
           ) {
             return 'react'
           }
+          if (id.includes('node_modules/motion/') || id.includes('node_modules/framer-motion/')) {
+            return 'motion'
+          }
+          if (id.includes('node_modules/radix-ui/') || id.includes('node_modules/@radix-ui/')) {
+            return 'radix'
+          }
+          if (
+            id.includes('node_modules/zod/') ||
+            id.includes('node_modules/react-hook-form/') ||
+            id.includes('node_modules/@hookform/')
+          ) {
+            return 'forms'
+          }
+          if (
+            id.includes('node_modules/react-icons/') ||
+            id.includes('node_modules/lucide-react/')
+          ) {
+            return 'icons'
+          }
         },
       },
     },

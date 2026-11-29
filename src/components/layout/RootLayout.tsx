@@ -1,6 +1,5 @@
 import { SocialLinks } from '@/components/SocialLinks'
 import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler'
-import { BlurFade } from '@/components/ui/blur-fade'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { ROUTES } from '@/data/routes'
@@ -135,9 +134,9 @@ export default function RootLayout() {
         tabIndex={-1}
         className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 focus:outline-none md:px-8 md:py-11.5"
       >
-        <BlurFade key={pathname} blur="0px" duration={0.22} offset={6} direction="up">
+        <div key={pathname} className="motion-safe:animate-in motion-safe:fade-in duration-150">
           <Outlet />
-        </BlurFade>
+        </div>
       </main>
 
       {/* Global Footer */}
