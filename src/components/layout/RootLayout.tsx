@@ -134,7 +134,7 @@ export default function RootLayout() {
         tabIndex={-1}
         className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 focus:outline-none md:px-8 md:py-11.5"
       >
-        <div key={pathname} className="motion-safe:animate-in motion-safe:fade-in duration-150">
+        <div key={pathname}>
           <Outlet />
         </div>
       </main>
