@@ -1,7 +1,7 @@
-import { AlertCircle, RefreshCw, Home } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/data/routes'
+import { AlertCircle, Home, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export interface RouteErrorFallbackProps {
   readonly error?: unknown

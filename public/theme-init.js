@@ -13,7 +13,7 @@
     }
     var metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#121214' : '#faf8f5')
+      metaTheme.setAttribute('content', isDark ? '#171715' : '#F2F0E3')
     }
   } catch (e) {
     // Silently fall back to light if storage access is restricted

@@ -147,7 +147,7 @@ export function ProjectDetailView({ project, notFound }: ProjectDetailViewProps)
       </header>
 
       {/* Visual Showcase Frame */}
-      <figure className="border-border bg-card overflow-hidden rounded-xl border">
+      <figure className="border-border overflow-hidden rounded-xl border dark:border-white/12 dark:shadow-none">
         <AspectRatio ratio={16 / 9} className="bg-muted/20">
           <img
             src={project.previewImage ?? previewPlaceholder}

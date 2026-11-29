@@ -1,7 +1,7 @@
-import { Home } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/data/routes'
+import { Home } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function NotFoundPage() {
   return (

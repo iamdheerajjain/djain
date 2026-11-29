@@ -1,4 +1,3 @@
-import { memo, useCallback, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -14,6 +13,7 @@ import { cn } from '@/lib/utils'
 import { getSkillIcon } from '@/pages/About/SkillIcons'
 import type { Experience } from '@/types/portfolio'
 import { ArrowRight, Award } from 'lucide-react'
+import { memo, useCallback, useState } from 'react'
 
 const INITIAL_EXPANDED_IDS: ReadonlySet<string> = new Set(experience.map((item) => item.id))
 
@@ -136,7 +136,7 @@ const ExperienceRow = memo(function ExperienceRow({
 
                 {/* 2nd half: Accolade Card */}
                 {item.recognition ? (
-                  <div className="border-border bg-card flex min-w-0 items-start gap-3 rounded-lg border p-4">
+                  <div className="border-border flex min-w-0 items-start gap-3 rounded-lg border p-4 dark:border-white/12 dark:shadow-none">
                     <Award className="text-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" />
                     <div className="flex flex-col gap-0.5">
                       <span className="text-foreground text-sm font-semibold">Accolade Award</span>

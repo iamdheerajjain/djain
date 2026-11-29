@@ -1,6 +1,3 @@
-import { memo } from 'react'
-import { ArrowRight, Cpu, Infinity as InfinityIcon, Layers, Server } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -13,6 +10,9 @@ import {
 } from '@/components/ui/table'
 import { projectDetailPath } from '@/data/routes'
 import type { Project } from '@/types/portfolio'
+import { ArrowRight, Cpu, Infinity as InfinityIcon, Layers, Server } from 'lucide-react'
+import { memo } from 'react'
+import { Link } from 'react-router-dom'
 
 function getProjectTypeIcon(type?: string) {
   const iconClass = 'size-3.5 shrink-0'

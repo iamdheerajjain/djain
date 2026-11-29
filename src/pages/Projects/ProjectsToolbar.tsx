@@ -1,5 +1,3 @@
-import { memo, useCallback } from 'react'
-import { ArrowUpDown, Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -10,6 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { ArrowUpDown, Search, SlidersHorizontal } from 'lucide-react'
+import { memo, useCallback } from 'react'
 import type { SortDirection } from './projects.types'
 
 const SELECT_ITEM_CLASS =

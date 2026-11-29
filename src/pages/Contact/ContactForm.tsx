@@ -3,14 +3,26 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
-import { Send } from 'lucide-react'
+import { AlertCircle, Send } from 'lucide-react'
 import { memo } from 'react'
 import { useContactForm } from './useContactForm'
 
 const ERROR_INPUT_CLASSES =
-  'border-red-500/70 focus-visible:border-red-500 focus-visible:ring-red-500/25 dark:border-red-500/60'
+  'border-destructive focus-visible:border-destructive focus-visible:ring-destructive/25 dark:border-destructive'
 
-const ERROR_MESSAGE_CLASSES = 'text-xs font-medium text-red-500 dark:text-red-400'
+const ERROR_MESSAGE_CLASSES = 'flex items-center gap-1.5 text-xs font-medium text-destructive'
+
+function ContactFieldError({ id, message }: { readonly id: string; readonly message?: string }) {
+  if (!message) {
+    return null
+  }
+  return (
+    <FieldError id={id} className={ERROR_MESSAGE_CLASSES}>
+      <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+      <span>{message}</span>
+    </FieldError>
+  )
+}
 
 export const ContactForm = memo(function ContactForm() {
   const { form, onSubmit, isSubmitting } = useContactForm()
@@ -51,11 +63,7 @@ export const ContactForm = memo(function ContactForm() {
             className={cn(hasNameError && ERROR_INPUT_CLASSES)}
             {...register('name')}
           />
-          {errors.name?.message ? (
-            <FieldError id="contact-name-error" className={ERROR_MESSAGE_CLASSES}>
-              {errors.name.message}
-            </FieldError>
-          ) : null}
+          <ContactFieldError id="contact-name-error" message={errors.name?.message} />
         </Field>
 
         <Field data-invalid={hasEmailError}>
@@ -71,11 +79,7 @@ export const ContactForm = memo(function ContactForm() {
             className={cn(hasEmailError && ERROR_INPUT_CLASSES)}
             {...register('email')}
           />
-          {errors.email?.message ? (
-            <FieldError id="contact-email-error" className={ERROR_MESSAGE_CLASSES}>
-              {errors.email.message}
-            </FieldError>
-          ) : null}
+          <ContactFieldError id="contact-email-error" message={errors.email?.message} />
         </Field>
       </div>
 
@@ -91,11 +95,7 @@ export const ContactForm = memo(function ContactForm() {
           className={cn(hasSubjectError && ERROR_INPUT_CLASSES)}
           {...register('subject')}
         />
-        {errors.subject?.message ? (
-          <FieldError id="contact-subject-error" className={ERROR_MESSAGE_CLASSES}>
-            {errors.subject.message}
-          </FieldError>
-        ) : null}
+        <ContactFieldError id="contact-subject-error" message={errors.subject?.message} />
       </Field>
 
       <Field data-invalid={hasMessageError} className="w-full">
@@ -111,11 +111,7 @@ export const ContactForm = memo(function ContactForm() {
           aria-describedby={hasMessageError ? 'contact-message-error' : undefined}
           {...register('message')}
         />
-        {errors.message?.message ? (
-          <FieldError id="contact-message-error" className={ERROR_MESSAGE_CLASSES}>
-            {errors.message.message}
-          </FieldError>
-        ) : null}
+        <ContactFieldError id="contact-message-error" message={errors.message?.message} />
       </Field>
 
       <footer className="pt-2">

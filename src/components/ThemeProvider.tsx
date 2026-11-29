@@ -121,7 +121,10 @@ export function ThemeProvider({
 
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', resolvedTheme === 'dark' ? '#121214' : '#faf8f5')
+      const background = getComputedStyle(root).getPropertyValue('--background').trim()
+      if (background) {
+        metaTheme.setAttribute('content', background)
+      }
     }
   }, [resolvedTheme])
 

@@ -24,7 +24,7 @@ The dependency flow is strictly unidirectional:
 
 - **shadcn/ui Primitives**: All interactive controls (`Button`, `Input`, `Select`, `Textarea`, `Table`, `Dialog`/`Sheet`, `Tabs`, `Accordion`, etc.) come from `src/components/ui`. Raw HTML interactive elements are forbidden.
 - **Semantic Layout**: Layout structure uses semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`, `h1`-`h6`, `p`, `ul`, `li`, `img`) with Tailwind utility classes.
-- **Color System**: A single solid blue accent (`#2563EB`) is used as `--primary` and `--ring` across both light and dark themes. All other styling is strictly neutral (black, white, and neutral grays). No gradients, glassmorphism, or colored badges.
+- **Color System**: A coral accent (`#F76F53` light / `#FE846B` dark as `--primary`, `#D02908` light / `#FE846B` dark as `--ring`, and ink `#2E2E2E` as `--primary-foreground`) paired with warm neutrals derived from foreground and background (`#F2F0E3` light / `#171715` dark, `#FFFFFF` / `#232321` cards, and a 12% white hairline rim instead of shadows on dark mode cards). Errors use neutral `--destructive` styling (icon, text, and stronger border, never red). No gradients, glassmorphism, or colored badges.
 - **Typography**: Single typeface throughout the application: IBM Plex Sans self-hosted via `@fontsource/ibm-plex-sans`.
 
 ## 3. State Management & Asynchronous Data
