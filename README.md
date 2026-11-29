@@ -1,4 +1,4 @@
-# Dheeraj Jain — Systems & Cloud-Native Engineering Showcase
+# Dheeraj Jain - Systems & Cloud-Native Engineering Showcase
 
 [![CI Pipeline](https://github.com/iamdheerajjain/djain/actions/workflows/ci.yml/badge.svg)](https://github.com/iamdheerajjain/djain/actions/workflows/ci.yml)
 [![Node Version](https://img.shields.io/badge/Node.js-%3E%3D22.0.0-339933?logo=node.js&logoColor=white)](.nvmrc)

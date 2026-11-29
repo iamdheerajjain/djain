@@ -1,5 +1,6 @@
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Badge } from '@/components/ui/badge'
+import { NoiseTexture } from '@/components/ui/noise-texture'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -148,11 +149,12 @@ export function ProjectDetailView({ project, notFound }: ProjectDetailViewProps)
 
       {/* Visual Showcase Frame */}
       <figure className="border-border overflow-hidden rounded-xl border dark:border-white/12 dark:shadow-none">
-        <AspectRatio ratio={16 / 9} className="bg-muted/20">
+        <AspectRatio ratio={16 / 9} className="bg-muted/20 relative">
+          <NoiseTexture aria-hidden="true" noiseOpacity={0.05} />
           <img
             src={project.previewImage ?? previewPlaceholder}
             alt={`Interface and visual overview of ${project.title}`}
-            className="size-full object-cover object-top"
+            className="relative z-10 size-full object-cover object-top"
             loading="lazy"
             width={1200}
             height={675}

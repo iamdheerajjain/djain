@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import RootLayout from '@/components/layout/RootLayout'
 import AboutPage from '@/pages/About/AboutPage'
 import ContactPage from '@/pages/Contact/ContactPage'
 import ExperiencePage from '@/pages/Experience/ExperiencePage'
@@ -9,6 +10,11 @@ import ProjectsPage from '@/pages/Projects/ProjectsPage'
 import { renderWithProviders } from './renderWithProviders'
 
 describe('Page Smoke Tests', () => {
+  it('renders RootLayout with AnimatedThemeToggler and BlurFade without crashing', () => {
+    renderWithProviders(<RootLayout />)
+    expect(screen.getAllByRole('button', { name: /switch to (light|dark) mode/i })).toHaveLength(2)
+  })
+
   it('renders AboutPage without crashing', () => {
     renderWithProviders(<AboutPage />)
     expect(screen.getByRole('heading', { level: 1, name: /dheeraj jain/i })).toBeInTheDocument()

@@ -1,27 +1,26 @@
 import { SocialLinks } from '@/components/SocialLinks'
+import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler'
+import { BlurFade } from '@/components/ui/blur-fade'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { ROUTES } from '@/data/routes'
 import { siteConfig } from '@/data/site'
 import { prefetchRoute } from '@/hooks/usePrefetchRoute'
 import { useTheme } from '@/hooks/useTheme'
-import { Menu, Moon, Sun } from 'lucide-react'
-import { useCallback, useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Menu } from 'lucide-react'
+import { useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+
+const THEME_TOGGLER_CLASSES =
+  'text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none active:scale-[0.97] md:size-9 [&_svg]:size-4'
 
 export default function RootLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { theme, resolvedTheme, setTheme } = useTheme()
-
-  const toggleTheme = useCallback(() => {
-    if (theme === 'system') {
-      setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
-    } else {
-      setTheme(theme === 'dark' ? 'light' : 'dark')
-    }
-  }, [theme, resolvedTheme, setTheme])
+  const { pathname } = useLocation()
+  const { resolvedTheme, setTheme } = useTheme()
 
   const isDarkMode = resolvedTheme === 'dark'
+  const themeToggleLabel = `Switch to ${isDarkMode ? 'light' : 'dark'} mode`
 
   return (
     <div className="bg-background text-foreground selection:bg-primary selection:text-primary-foreground flex min-h-screen flex-col font-sans">
@@ -71,36 +70,24 @@ export default function RootLayout() {
             </ul>
 
             {/* Theme Toggle Button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
-            >
-              {isDarkMode ? (
-                <Sun className="text-foreground size-4" aria-hidden="true" />
-              ) : (
-                <Moon className="text-foreground size-4" aria-hidden="true" />
-              )}
-              <span className="sr-only">Toggle theme</span>
-            </Button>
+            <AnimatedThemeToggler
+              theme={resolvedTheme}
+              onThemeChange={setTheme}
+              duration={250}
+              aria-label={themeToggleLabel}
+              className={THEME_TOGGLER_CLASSES}
+            />
           </nav>
 
           {/* Mobile Header Controls */}
           <div className="flex items-center gap-2 md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
-            >
-              {isDarkMode ? (
-                <Sun className="text-foreground size-4" aria-hidden="true" />
-              ) : (
-                <Moon className="text-foreground size-4" aria-hidden="true" />
-              )}
-              <span className="sr-only">Toggle theme</span>
-            </Button>
+            <AnimatedThemeToggler
+              theme={resolvedTheme}
+              onThemeChange={setTheme}
+              duration={250}
+              aria-label={themeToggleLabel}
+              className={THEME_TOGGLER_CLASSES}
+            />
 
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
@@ -148,12 +135,9 @@ export default function RootLayout() {
         tabIndex={-1}
         className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 focus:outline-none md:px-8 md:py-11.5"
       >
-        <div
-          key={location.pathname}
-          className="motion-safe:animate-in motion-safe:fade-in duration-200"
-        >
+        <BlurFade key={pathname} blur="0px" duration={0.22} offset={6} direction="up">
           <Outlet />
-        </div>
+        </BlurFade>
       </main>
 
       {/* Global Footer */}

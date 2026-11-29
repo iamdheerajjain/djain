@@ -1,5 +1,6 @@
 import type * as React from 'react'
 import { render, type RenderOptions } from '@testing-library/react'
+import { MotionConfig } from 'motion/react'
 import { MemoryRouter, type MemoryRouterProps } from 'react-router-dom'
 import { ThemeProvider } from '@/components/ThemeProvider'
 
@@ -13,7 +14,9 @@ export function renderWithProviders(ui: React.ReactElement, options: ExtendedRen
   function Wrapper({ children }: { readonly children: React.ReactNode }) {
     return (
       <MemoryRouter initialEntries={initialEntries}>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        </ThemeProvider>
       </MemoryRouter>
     )
   }

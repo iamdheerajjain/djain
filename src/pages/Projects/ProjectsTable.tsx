@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { NoiseTexture } from '@/components/ui/noise-texture'
 import {
   Table,
   TableBody,
@@ -37,9 +38,12 @@ export interface ProjectsTableProps {
 export const ProjectsTable = memo(function ProjectsTable({ projects }: ProjectsTableProps) {
   if (projects.length === 0) {
     return (
-      <section className="border-border flex flex-col items-center justify-center rounded-lg border p-12 text-center">
-        <h2 className="text-foreground text-base font-medium">No matching projects</h2>
-        <p className="text-muted-foreground mt-1 text-sm">
+      <section className="border-border relative flex flex-col items-center justify-center overflow-hidden rounded-lg border p-12 text-center">
+        <NoiseTexture aria-hidden="true" noiseOpacity={0.05} />
+        <h2 className="text-foreground relative z-10 text-base font-medium">
+          No matching projects
+        </h2>
+        <p className="text-muted-foreground relative z-10 mt-1 text-sm">
           Try adjusting your search criteria or clearing filters.
         </p>
       </section>

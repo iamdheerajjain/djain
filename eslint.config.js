@@ -134,12 +134,17 @@ export default tseslint.config(
     },
   },
   {
-    // Shadcn UI library primitives export variations
-    files: [
-      'src/components/ui/**/*.{ts,tsx}',
-      'src/router.tsx',
-      'src/components/ThemeProvider.tsx',
-    ],
+    // Shadcn UI & Magic UI generated primitives
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      '@typescript-eslint/no-empty-object-type': 'off',
+      '@typescript-eslint/no-empty-function': 'off',
+      '@typescript-eslint/no-misused-promises': 'off',
+    },
+  },
+  {
+    files: ['src/router.tsx', 'src/components/ThemeProvider.tsx'],
     rules: {
       'react-refresh/only-export-components': 'off',
       '@typescript-eslint/no-empty-object-type': 'off',

@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { NoiseTexture } from '@/components/ui/noise-texture'
 import {
   Table,
   TableBody,
@@ -136,9 +137,13 @@ const ExperienceRow = memo(function ExperienceRow({
 
                 {/* 2nd half: Accolade Card */}
                 {item.recognition ? (
-                  <div className="border-border flex min-w-0 items-start gap-3 rounded-lg border p-4 dark:border-white/12 dark:shadow-none">
-                    <Award className="text-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                    <div className="flex flex-col gap-0.5">
+                  <div className="border-border relative flex min-w-0 items-start gap-3 overflow-hidden rounded-lg border p-4 dark:border-white/12 dark:shadow-none">
+                    <NoiseTexture aria-hidden="true" noiseOpacity={0.05} />
+                    <Award
+                      className="text-foreground relative z-10 mt-0.5 size-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <div className="relative z-10 flex flex-col gap-0.5">
                       <span className="text-foreground text-sm font-semibold">Accolade Award</span>
                       <p className="text-muted-foreground text-xs leading-relaxed font-normal">
                         {item.recognition}
