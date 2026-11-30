@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { socials } from '@/data/socials'
 import { useClipboard } from '@/hooks/useClipboard'
 import type { Social } from '@/types/portfolio'
-import { Check, Mail } from 'lucide-react'
+import { Check, Download, Mail } from 'lucide-react'
 import { FaLinkedin } from 'react-icons/fa6'
 import { SiGithub } from 'react-icons/si'
 
@@ -16,6 +16,19 @@ const SOCIAL_ICON_MAP: Readonly<Record<Social['platform'], SocialIconComponent>>
   github: SiGithub,
   linkedin: FaLinkedin,
   email: Mail,
+  resume: Download,
+}
+
+const BUTTON_CLASSES =
+  'hover:border-primary hover:bg-primary hover:text-primary-foreground dark:hover:border-primary dark:hover:bg-primary dark:hover:text-primary-foreground transition-colors'
+
+function handleDownloadResume(url: string): void {
+  const link = document.createElement('a')
+  link.href = url
+  link.setAttribute('download', 'Dheeraj_Jain_Resume.pdf')
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
 }
 
 export const SocialLinks = memo(function SocialLinks() {
@@ -38,14 +51,14 @@ export const SocialLinks = memo(function SocialLinks() {
             <li key={social.platform}>
               <Button
                 variant="outline"
-                className="hover:border-primary hover:bg-primary hover:text-primary-foreground dark:hover:border-primary dark:hover:bg-primary dark:hover:text-primary-foreground transition-colors"
+                className={BUTTON_CLASSES}
                 onClick={() => handleCopyEmail(social.url)}
                 aria-label="Copy email address to clipboard"
               >
                 {copied ? (
-                  <Check className="mr-2 size-4" aria-hidden="true" />
+                  <Check className="mr-1 size-4" aria-hidden="true" />
                 ) : (
-                  <Mail className="mr-2 size-4" aria-hidden="true" />
+                  <Mail className="mr-1 size-4" aria-hidden="true" />
                 )}
                 <span>{copied ? 'Copied' : social.label}</span>
               </Button>
@@ -53,20 +66,32 @@ export const SocialLinks = memo(function SocialLinks() {
           )
         }
 
+        if (social.platform === 'resume') {
+          return (
+            <li key={social.platform}>
+              <Button
+                variant="outline"
+                className={BUTTON_CLASSES}
+                onClick={() => handleDownloadResume(social.url)}
+                aria-label="Download resume PDF"
+              >
+                <Icon className="mr-1 size-4" aria-hidden="true" />
+                <span>{social.label}</span>
+              </Button>
+            </li>
+          )
+        }
+
         return (
           <li key={social.platform}>
-            <Button
-              variant="outline"
-              asChild
-              className="hover:border-primary hover:bg-primary hover:text-primary-foreground dark:hover:border-primary dark:hover:bg-primary dark:hover:text-primary-foreground transition-colors"
-            >
+            <Button variant="outline" asChild className={BUTTON_CLASSES}>
               <a
                 href={social.url}
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={`${social.label} profile`}
               >
-                <Icon className="mr-2 size-4" aria-hidden="true" />
+                <Icon className="mr-1 size-4" aria-hidden="true" />
                 <span>{social.label}</span>
               </a>
             </Button>

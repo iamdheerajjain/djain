@@ -154,9 +154,11 @@ export default function RootLayout() {
             <span className="text-muted-foreground hidden text-xs md:inline">Bengaluru, India</span>
           </div>
 
-          <nav aria-label="Social connections">
-            <SocialLinks />
-          </nav>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Social connections">
+              <SocialLinks />
+            </nav>
+          </div>
         </div>
       </footer>
     </div>

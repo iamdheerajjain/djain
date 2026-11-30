@@ -54,7 +54,7 @@ export interface Education {
 }
 
 export interface Social {
-  readonly platform: 'github' | 'linkedin' | 'email'
+  readonly platform: 'resume' | 'github' | 'linkedin' | 'email'
   readonly label: string
   readonly url: string
 }
