@@ -3,7 +3,6 @@ export interface Profile {
   readonly role: string
   readonly location: string
   readonly bio: string
-  readonly intro: string
   readonly avatarUrl?: string
 }
 

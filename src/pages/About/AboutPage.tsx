@@ -1,10 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
-import { education } from '@/data/education'
 import { profile } from '@/data/profile'
 import { useLocalTime } from '@/hooks/useLocalTime'
 import { Clock, MapPin } from 'lucide-react'
-import { AboutTabs } from './AboutTabs'
+import { AboutSkills } from './AboutSkills'
 
 function ProfileTimeDisplay() {
   const localTime = useLocalTime()
@@ -26,15 +25,16 @@ export default function AboutPage() {
         content="Personal engineering portfolio and background of Dheeraj Jain B, Software Engineer and DevOps Practitioner."
       />
       <article className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
-        {/* Left column: Sticky hero identity with prominent portrait */}
-        <header className="flex flex-col items-start gap-4 md:sticky md:top-24 md:col-span-5 md:self-start lg:col-span-4">
-          <Avatar className="border-border lg:size80 size-65 self-start border md:size-72">
+        {/* Left column: identity + background */}
+        <header className="flex flex-col gap-6 md:sticky md:top-24 md:col-span-5 md:self-start lg:col-span-4">
+          <Avatar className="border-border size-65 self-start border after:rounded-lg md:size-72 lg:size-80">
             <AvatarImage
               src="/avatar.webp"
               alt={profile.name}
               width={320}
               height={320}
               fetchPriority="high"
+              className="rounded-lg"
             />
             <AvatarFallback className="text-foreground font-semibold">DJ</AvatarFallback>
           </Avatar>
@@ -52,25 +52,16 @@ export default function AboutPage() {
               <span className="hidden sm:inline">·</span>
               <ProfileTimeDisplay />
             </div>
-
-            <Separator className="my-2" />
-
-            <div className="flex w-full flex-col gap-2 text-sm">
-              {education.map((item) => (
-                <div key={item.title} className="flex w-full items-center justify-between">
-                  <span className="text-foreground font-medium">{item.title}</span>
-                  <span className="text-muted-foreground text-xs font-medium md:text-sm">
-                    {item.score}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
         </header>
 
-        {/* Right column: About tabs (Background, Skills) */}
-        <section aria-label="About details" className="md:col-span-7 lg:col-span-8">
-          <AboutTabs />
+        {/* Right column: bio + skills */}
+        <section aria-label="Skills" className="md:col-span-7 lg:col-span-8">
+          <div className="flex flex-col gap-6">
+            <p className="text-foreground text-sm leading-relaxed">{profile.bio}</p>
+            <Separator />
+            <AboutSkills />
+          </div>
         </section>
       </article>
     </>
