@@ -1,5 +1,4 @@
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { useLocalTime } from '@/hooks/useLocalTime'
 import {
@@ -7,7 +6,6 @@ import {
   Cloud,
   Cpu,
   Database,
-  Download,
   Infinity as InfinityIcon,
   Layers,
   type LucideIcon,
@@ -27,15 +25,6 @@ const COLLABORATION_AREAS: readonly CollaborationArea[] = [
   { name: 'Cloud Architecture', icon: Cloud },
   { name: 'Database', icon: Database },
 ]
-
-function handleDownloadResume(): void {
-  const link = document.createElement('a')
-  link.href = '/Dheeraj_Jain_Resume.pdf'
-  link.setAttribute('download', 'Dheeraj_Jain_Resume.pdf')
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-}
 
 const ContactTimeDisplay = memo(function ContactTimeDisplay() {
   const localTime = useLocalTime()
@@ -131,21 +120,6 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-          </div>
-
-          {/* Resume Download Section aligned to the same bottom row as Send Message */}
-          <div className="flex w-full flex-col gap-2 pt-4 lg:pt-0">
-            <span className="text-muted-foreground text-xs font-medium">Resume</span>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleDownloadResume}
-              aria-label="Download Resume (PDF)"
-              className="hover:border-primary hover:bg-primary hover:text-primary-foreground dark:hover:border-primary dark:hover:bg-primary dark:hover:text-primary-foreground w-full transition-colors"
-            >
-              <Download className="mr-2 size-4" aria-hidden="true" />
-              <span>Download Resume</span>
-            </Button>
           </div>
         </header>
 
