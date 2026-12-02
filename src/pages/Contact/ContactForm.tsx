@@ -106,7 +106,10 @@ export const ContactForm = memo(function ContactForm() {
           maxLength={3000}
           autoComplete="off"
           placeholder="Detailed description of your inquiry or project scope"
-          className={cn('min-h-52 w-full resize-y', hasMessageError && ERROR_INPUT_CLASSES)}
+          className={cn(
+            'max-h-52 min-h-52 w-full resize-y overflow-y-auto',
+            hasMessageError && ERROR_INPUT_CLASSES,
+          )}
           aria-invalid={hasMessageError}
           aria-describedby={hasMessageError ? 'contact-message-error' : undefined}
           {...register('message')}

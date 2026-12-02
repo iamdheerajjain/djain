@@ -36,9 +36,11 @@ function handleDownloadResume(url: string): void {
 interface SocialLinksProps {
   /** When true, renders as a 2-column full-width grid (mobile footer) */
   grid?: boolean
+  /** When provided, only renders socials whose platform is in this list */
+  filter?: readonly ('resume' | 'github' | 'linkedin' | 'email')[]
 }
 
-export const SocialLinks = memo(function SocialLinks({ grid = false }: SocialLinksProps) {
+export const SocialLinks = memo(function SocialLinks({ grid = false, filter }: SocialLinksProps) {
   const { copied, copy } = useClipboard()
 
   const handleCopyEmail = useCallback(
@@ -57,6 +59,9 @@ export const SocialLinks = memo(function SocialLinks({ grid = false }: SocialLin
       }
     >
       {socials.map((social) => {
+        if (filter !== undefined && !filter.includes(social.platform)) {
+          return null
+        }
         const Icon = SOCIAL_ICON_MAP[social.platform]
 
         if (social.platform === 'email') {
