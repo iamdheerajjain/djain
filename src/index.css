@@ -7,6 +7,9 @@
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Fluid type tokens */
+  --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  --text-title: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -89,6 +92,16 @@
   html {
     font-family: var(--font-sans);
     font-size: 18px;
+  }
+  @media (min-width: 120rem) and (min-height: 50rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 160rem) and (min-height: 50rem) {
+    html {
+      font-size: 125%;
+    }
   }
 }
 

@@ -16,7 +16,8 @@ dist-ssr
 *.tsbuildinfo
 coverage
 
-# Editor directories and files
+# Scratch / throwaway scripts
+.scratch
 .vscode/*
 !.vscode/extensions.json
 .idea

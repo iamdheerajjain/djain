@@ -22,6 +22,8 @@ const SOCIAL_ICON_MAP: Readonly<Record<Social['platform'], SocialIconComponent>>
 const BUTTON_CLASSES =
   'hover:border-primary hover:bg-primary hover:text-primary-foreground dark:hover:border-primary dark:hover:bg-primary dark:hover:text-primary-foreground transition-colors'
 
+const GRID_BUTTON_CLASSES = 'w-full min-h-[44px] justify-center'
+
 function handleDownloadResume(url: string): void {
   const link = document.createElement('a')
   link.href = url
@@ -31,7 +33,12 @@ function handleDownloadResume(url: string): void {
   document.body.removeChild(link)
 }
 
-export const SocialLinks = memo(function SocialLinks() {
+interface SocialLinksProps {
+  /** When true, renders as a 2-column full-width grid (mobile footer) */
+  grid?: boolean
+}
+
+export const SocialLinks = memo(function SocialLinks({ grid = false }: SocialLinksProps) {
   const { copied, copy } = useClipboard()
 
   const handleCopyEmail = useCallback(
@@ -42,16 +49,22 @@ export const SocialLinks = memo(function SocialLinks() {
   )
 
   return (
-    <ul className="flex list-none flex-wrap items-center gap-3 p-0">
+    <ul
+      className={
+        grid
+          ? 'grid list-none grid-cols-2 gap-2 p-0'
+          : 'flex list-none flex-wrap items-center gap-3 p-0'
+      }
+    >
       {socials.map((social) => {
         const Icon = SOCIAL_ICON_MAP[social.platform]
 
         if (social.platform === 'email') {
           return (
-            <li key={social.platform}>
+            <li key={social.platform} className={grid ? 'contents' : undefined}>
               <Button
                 variant="outline"
-                className={BUTTON_CLASSES}
+                className={[BUTTON_CLASSES, grid ? GRID_BUTTON_CLASSES : ''].join(' ')}
                 onClick={() => handleCopyEmail(social.url)}
                 aria-label="Copy email address to clipboard"
               >
@@ -68,10 +81,10 @@ export const SocialLinks = memo(function SocialLinks() {
 
         if (social.platform === 'resume') {
           return (
-            <li key={social.platform}>
+            <li key={social.platform} className={grid ? 'contents' : undefined}>
               <Button
                 variant="outline"
-                className={BUTTON_CLASSES}
+                className={[BUTTON_CLASSES, grid ? GRID_BUTTON_CLASSES : ''].join(' ')}
                 onClick={() => handleDownloadResume(social.url)}
                 aria-label="Download resume PDF"
               >
@@ -83,8 +96,12 @@ export const SocialLinks = memo(function SocialLinks() {
         }
 
         return (
-          <li key={social.platform}>
-            <Button variant="outline" asChild className={BUTTON_CLASSES}>
+          <li key={social.platform} className={grid ? 'contents' : undefined}>
+            <Button
+              variant="outline"
+              asChild
+              className={[BUTTON_CLASSES, grid ? GRID_BUTTON_CLASSES : ''].join(' ')}
+            >
               <a
                 href={social.url}
                 target="_blank"
